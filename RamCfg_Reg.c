@@ -518,7 +518,7 @@ ramCfg_RequestState_t RamCfg_Reg_Set_ReportingOff( ramCfg_SramId_t sramId )
  * \ref RAMCFG_REPORT_NMI with SEIE and the NMI redirection. Any other combination is not a mode of the module.
  *
  * \param sramId     [in]: SRAM with ECC
- * \param reportMode [out]: Pointer to store the mode. Must not be NULL, it is not changed on an error.
+ * \param reportMode [out]: Pointer to store the mode. Must not be RAMCFG_NULL_PTR, it is not changed on an error.
  *
  * \return Returns \ref RAMCFG_REQUEST_OK if the bits are a mode of the module. Returns \ref RAMCFG_REQUEST_ERROR
  *         for an invalid SRAM or pointer and for another combination of the bits.
@@ -630,8 +630,8 @@ ramCfg_RequestState_t RamCfg_Reg_Set_WriteProtection( ramCfg_SramId_t sramId,
  * \param firstPage  [in]: First page of the range
  * \param pageCnt    [in]: Count of pages of the range, at least one
  * \param protection [out]: Pointer to store the state, \ref RAMCFG_FUNCTION_ACTIVE if every page of the range is
- *                          protected, otherwise \ref RAMCFG_FUNCTION_INACTIVE. Must not be NULL, it is not changed
- *                          on an error.
+ *                          protected, otherwise \ref RAMCFG_FUNCTION_INACTIVE. Must not be RAMCFG_NULL_PTR, it is not
+ *                          changed on an error.
  *
  * \return Returns \ref RAMCFG_REQUEST_OK if the state was read. Returns \ref RAMCFG_REQUEST_ERROR for an invalid
  *         SRAM, pointer or page range.

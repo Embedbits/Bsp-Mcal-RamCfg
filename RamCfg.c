@@ -262,7 +262,7 @@ ramCfg_ModuleVersion_t RamCfg_Get_ModuleVersion( void )
  *        read-back mismatch, interrupt priority refused by NVIC, an SRAM with the NMI redirection set asked for
  *        another reporting) deinitializes the module (\ref RamCfg_Deinit) and returns \ref RAMCFG_REQUEST_ERROR.
  *
- * \param ramCfgConfig [in]: Pointer to RAMCFG configuration, see \ref ramCfg_Config_t. Must not be NULL.
+ * \param ramCfgConfig [in]: Pointer to RAMCFG configuration, see \ref ramCfg_Config_t. Must not be RAMCFG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref RAMCFG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RAMCFG_REQUEST_ERROR.
@@ -442,7 +442,7 @@ void RamCfg_Task( void )
  * interrupt for the SRAMs with ECC (no reporting for the others), no scrubbing, no write protection, no callbacks,
  * interrupt priority 0. The function does not access any register.
  *
- * \param ramCfgConfig [out]: Pointer to store default configuration. Must not be NULL.
+ * \param ramCfgConfig [out]: Pointer to store default configuration. Must not be RAMCFG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref RAMCFG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RAMCFG_REQUEST_ERROR.
@@ -543,7 +543,7 @@ ramCfg_RequestState_t RamCfg_Set_CheckMode( ramCfg_SramId_t sramId, ramCfg_Check
  *
  * \param sramId    [in]: SRAM
  * \param checkMode [out]: Pointer to store the check mode (\ref RAMCFG_CHECK_NONE or \ref RAMCFG_CHECK_ECC).
- *                         Must not be NULL, it is not changed on an error.
+ *                         Must not be RAMCFG_NULL_PTR, it is not changed on an error.
  *
  * \return Function processing state. Returns \ref RAMCFG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RAMCFG_REQUEST_ERROR.
@@ -657,7 +657,8 @@ ramCfg_RequestState_t RamCfg_Set_ReportMode( ramCfg_SramId_t sramId, ramCfg_Repo
  *        be a mode of the module (not another combination of the bits).
  *
  * \param sramId     [in]: SRAM
- * \param reportMode [out]: Pointer to store the reporting mode. Must not be NULL, it is not changed on an error.
+ * \param reportMode [out]: Pointer to store the reporting mode. Must not be RAMCFG_NULL_PTR, it is not changed on an
+ *                          error.
  *
  * \return Function processing state. Returns \ref RAMCFG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RAMCFG_REQUEST_ERROR.
@@ -758,7 +759,7 @@ ramCfg_RequestState_t RamCfg_Set_Scrubbing( ramCfg_SramId_t sramId, ramCfg_Funct
  *        \ref RAMCFG_REQUEST_ERROR.
  *
  * \param sramId     [in]: SRAM
- * \param statistics [out]: Pointer to store the statistics. Must not be NULL, it is not changed on an error.
+ * \param statistics [out]: Pointer to store the statistics. Must not be RAMCFG_NULL_PTR, it is not changed on an error.
  *
  * \return Function processing state. Returns \ref RAMCFG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RAMCFG_REQUEST_ERROR.
@@ -845,7 +846,8 @@ ramCfg_RequestState_t RamCfg_Set_ErrorStatisticsClear( ramCfg_SramId_t sramId )
  *        \ref RAMCFG_REQUEST_ERROR.
  *
  * \param sramId         [in]: SRAM
- * \param failingAddress [out]: Pointer to store the address. Must not be NULL, it is not changed on an error.
+ * \param failingAddress [out]: Pointer to store the address. Must not be RAMCFG_NULL_PTR, it is not changed on an
+ *                              error.
  *
  * \return Function processing state. Returns \ref RAMCFG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RAMCFG_REQUEST_ERROR.
@@ -936,8 +938,8 @@ ramCfg_RequestState_t RamCfg_Set_WriteProtection( ramCfg_SramId_t sramId,
  * \param firstPage  [in]: First page of the range
  * \param pageCnt    [in]: Count of pages of the range
  * \param protection [out]: Pointer to store the state: \ref RAMCFG_FUNCTION_ACTIVE if every page of the range is
- *                          protected, otherwise \ref RAMCFG_FUNCTION_INACTIVE. Must not be NULL, it is not changed
- *                          on an error.
+ *                          protected, otherwise \ref RAMCFG_FUNCTION_INACTIVE. Must not be RAMCFG_NULL_PTR, it is not
+ *                          changed on an error.
  *
  * \return Function processing state. Returns \ref RAMCFG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RAMCFG_REQUEST_ERROR.
@@ -1087,7 +1089,8 @@ ramCfg_RequestState_t RamCfg_Set_Erase( ramCfg_SramId_t sramId )
  * \pre   Module shall be initialized by \ref RamCfg_Init; otherwise \ref RAMCFG_REQUEST_ERROR.
  *
  * \param sramId     [in]: SRAM
- * \param eraseState [out]: Pointer to store the erase state. Must not be NULL, it is not changed on an error.
+ * \param eraseState [out]: Pointer to store the erase state. Must not be RAMCFG_NULL_PTR, it is not changed on an
+ *                          error.
  *
  * \return Function processing state. Returns \ref RAMCFG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RAMCFG_REQUEST_ERROR.
@@ -1222,7 +1225,7 @@ ramCfg_RequestState_t RamCfg_Set_IrqPriority( ramCfg_IrqPrio_t irqPrio )
  *
  * \pre   Module shall be initialized by \ref RamCfg_Init; otherwise \ref RAMCFG_REQUEST_ERROR.
  *
- * \param irqPrio [out]: Pointer to store the priority. Must not be NULL.
+ * \param irqPrio [out]: Pointer to store the priority. Must not be RAMCFG_NULL_PTR.
  *
  * \return Function processing state. Returns \ref RAMCFG_REQUEST_OK if request
  *         was processed without problems. Otherwise returns \ref RAMCFG_REQUEST_ERROR.
@@ -1324,7 +1327,7 @@ static ramCfg_RequestState_t RamCfg_Check_Access( ramCfg_SramId_t sramId, ramCfg
 /**
  * \brief Checks the whole configuration, no register is touched.
  *
- * \param ramCfgConfig [in]: Pointer to RAMCFG configuration. Must not be NULL.
+ * \param ramCfgConfig [in]: Pointer to RAMCFG configuration. Must not be RAMCFG_NULL_PTR.
  *
  * \return Returns \ref RAMCFG_REQUEST_OK if the configuration of every SRAM is valid. Otherwise returns
  *         \ref RAMCFG_REQUEST_ERROR.
@@ -1358,7 +1361,7 @@ static ramCfg_RequestState_t RamCfg_Check_Config( const ramCfg_Config_t * const 
  * \brief Checks the configuration of an SRAM against the features of the SRAM, no register is touched.
  *
  * \param sramId     [in]: SRAM
- * \param sramConfig [in]: Pointer to the configuration of the SRAM. Must not be NULL.
+ * \param sramConfig [in]: Pointer to the configuration of the SRAM. Must not be RAMCFG_NULL_PTR.
  *
  * \return Returns \ref RAMCFG_REQUEST_OK if the configuration is valid. Otherwise returns \ref RAMCFG_REQUEST_ERROR.
  */
@@ -1690,7 +1693,7 @@ static void RamCfg_Reset_RuntimeData( void )
 /**
  * \brief Applies the validated configuration: runtime data, clock, interrupt, SRAMs.
  *
- * \param ramCfgConfig [in]: Pointer to RAMCFG configuration. Must not be NULL.
+ * \param ramCfgConfig [in]: Pointer to RAMCFG configuration. Must not be RAMCFG_NULL_PTR.
  *
  * \return Returns \ref RAMCFG_REQUEST_OK if the SRAMs are configured as required. Otherwise returns
  *         \ref RAMCFG_REQUEST_ERROR.
@@ -1774,7 +1777,7 @@ static ramCfg_RequestState_t RamCfg_Set_Module( const ramCfg_Config_t * const ra
  * \brief Applies the configuration of an SRAM: check mode, reporting, scrubbing, write protection.
  *
  * \param sramId     [in]: SRAM
- * \param sramConfig [in]: Pointer to the validated configuration of the SRAM. Must not be NULL.
+ * \param sramConfig [in]: Pointer to the validated configuration of the SRAM. Must not be RAMCFG_NULL_PTR.
  *
  * \return Returns \ref RAMCFG_REQUEST_OK if the SRAM is configured as required. Otherwise returns
  *         \ref RAMCFG_REQUEST_ERROR.

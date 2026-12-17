@@ -616,8 +616,8 @@ void setUp( void )
 
     CmsisHost_Reset();
 
-    utRamCfg_Isr                  = NULL;
-    utRamCfg_NmiIsr               = NULL;
+    utRamCfg_Isr                  = RAMCFG_NULL_PTR;
+    utRamCfg_NmiIsr               = RAMCFG_NULL_PTR;
     utRamCfg_PrevNmi              = UtRamCfg_PrevNmiHandler;
     utRamCfg_CoreSetCnt           = UT_RAMCFG_CALLS_NONE;
     utRamCfg_CoreGetCnt           = UT_RAMCFG_CALLS_NONE;
@@ -735,13 +735,14 @@ void Ut_RamCfg_SramList_MatchesDeviceLine_CountAndOrder( void )
 /**
  * \brief   RamCfg_Get_DefaultConfig() fills default configuration.
  *
- * \details Reads the default configuration into a structure filled with a pattern, then calls the function with NULL.
+ * \details Reads the default configuration into a structure filled with a pattern, then calls the function with
+ *          RAMCFG_NULL_PTR.
  *
  * \par Expected results
  * - RAMCFG_REQUEST_OK; for every SRAM: check mode unchanged, reporting by the interrupt for the SRAMs with ECC and
  *   no reporting for the others, scrubbing inactive, no write protection requested.
  * - No callback, priority 0.
- * - NULL pointer: RAMCFG_REQUEST_ERROR. No register is accessed and no other module is called.
+ * - RAMCFG_NULL_PTR pointer: RAMCFG_REQUEST_ERROR. No register is accessed and no other module is called.
  */
 void Ut_RamCfg_Get_DefaultConfig_ReturnsDefaults( void )
 {
@@ -775,7 +776,7 @@ void Ut_RamCfg_Get_DefaultConfig_ReturnsDefaults( void )
     TEST_ASSERT_NULL( config.EraseCompleteCallback );
     TEST_ASSERT_EQUAL_UINT32( UT_RAMCFG_DEFAULT_IRQ_PRIO, config.IrqPriority );
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_DefaultConfig( RAMCFG_NULL_PTR ) );
 
     UtRamCfg_Check_NoOtherModuleCalls();
 }
@@ -1002,7 +1003,7 @@ void Ut_RamCfg_Init_CheckModeNone_DisablesEccWithUnlockSequence( void )
 /**
  * \brief   RamCfg_Init() rejects a null configuration pointer without any access.
  *
- * \details Initializes with NULL after the register block was filled with a pattern.
+ * \details Initializes with RAMCFG_NULL_PTR after the register block was filled with a pattern.
  *
  * \par Expected results
  * - RAMCFG_REQUEST_ERROR, no register written, no other module called, module not initialized.
@@ -1014,7 +1015,7 @@ void Ut_RamCfg_Init_NullConfig_ReturnsErrorWithoutAccess( void )
     UtRamCfg_Fill_Block( UT_RAMCFG_FILL_SEED );
     UtRamCfg_Snapshot( block );
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Init( NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Init( RAMCFG_NULL_PTR ) );
 
     UtRamCfg_Check_BlockUnchanged( block );
     UtRamCfg_Check_NoOtherModuleCalls();
@@ -1975,7 +1976,7 @@ void Ut_RamCfg_Get_CheckMode_ReturnsEccState( void )
  * \brief   RamCfg_Get_CheckMode() refuses invalid arguments and a module which is not initialized, without side
  *          effects.
  *
- * \details Calls the getter with a NULL pointer, an SRAM beyond the list and before the initialization.
+ * \details Calls the getter with a RAMCFG_NULL_PTR pointer, an SRAM beyond the list and before the initialization.
  *
  * \par Expected results
  * - RAMCFG_REQUEST_ERROR in every case, the output is not changed, no other module is called (no clock is enabled).
@@ -1990,7 +1991,7 @@ void Ut_RamCfg_Get_CheckMode_InvalidRequest_ReturnsErrorOutputUnchanged( void )
     UtRamCfg_Init_Default();
     utRamCfg_RccCnt = UT_RAMCFG_CALLS_NONE;
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_CheckMode( RAMCFG_SRAM_2, NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_CheckMode( RAMCFG_SRAM_2, RAMCFG_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_CheckMode( RAMCFG_SRAM_CNT, &checkMode ) );
     TEST_ASSERT_EQUAL( UT_RAMCFG_SENTINEL, checkMode );
     TEST_ASSERT_EQUAL_UINT32( UT_RAMCFG_CALLS_NONE, utRamCfg_RccCnt );
@@ -2385,7 +2386,7 @@ void Ut_RamCfg_Get_ReportMode_ReturnsModeOfEnableBits( void )
  * \brief   RamCfg_Get_ReportMode() refuses invalid arguments and a module which is not initialized, without side
  *          effects.
  *
- * \details Calls the getter with a NULL pointer, an SRAM beyond the list and before the initialization.
+ * \details Calls the getter with a RAMCFG_NULL_PTR pointer, an SRAM beyond the list and before the initialization.
  *
  * \par Expected results
  * - RAMCFG_REQUEST_ERROR in every case, the output is not changed, no other module is called.
@@ -2400,7 +2401,7 @@ void Ut_RamCfg_Get_ReportMode_InvalidRequest_ReturnsErrorOutputUnchanged( void )
     UtRamCfg_Init_Default();
     utRamCfg_RccCnt = UT_RAMCFG_CALLS_NONE;
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_ReportMode( RAMCFG_SRAM_2, NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_ReportMode( RAMCFG_SRAM_2, RAMCFG_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_ReportMode( RAMCFG_SRAM_CNT, &reportMode ) );
     TEST_ASSERT_EQUAL( UT_RAMCFG_SENTINEL, reportMode );
     TEST_ASSERT_EQUAL_UINT32( UT_RAMCFG_CALLS_NONE, utRamCfg_RccCnt );
@@ -2993,8 +2994,8 @@ void Ut_RamCfg_Get_ErrorStatistics_NoError_ReturnsZeroAndUnusedAddress( void )
  * \brief   The functions of the error statistics refuse invalid requests without side effects.
  *
  * \details Calls the statistics getter, the clear function and the failing address getter before the initialization,
- *          with a NULL pointer, for an SRAM beyond the list and for every SRAM without ECC (the outputs hold a
- *          sentinel).
+ *          with a RAMCFG_NULL_PTR pointer, for an SRAM beyond the list and for every SRAM without ECC (the outputs hold
+ *          a sentinel).
  *
  * \par Expected results
  * - RAMCFG_REQUEST_ERROR in every case, the outputs are not changed.
@@ -3012,8 +3013,8 @@ void Ut_RamCfg_ErrorStatistics_InvalidRequest_ReturnsErrorOutputUnchanged( void 
 
     UtRamCfg_Init_Default();
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_ErrorStatistics( RAMCFG_SRAM_2, NULL ) );
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_FailingAddress( RAMCFG_SRAM_2, NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_ErrorStatistics( RAMCFG_SRAM_2, RAMCFG_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_FailingAddress( RAMCFG_SRAM_2, RAMCFG_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_ErrorStatistics( RAMCFG_SRAM_CNT, &statistics ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Set_ErrorStatisticsClear( RAMCFG_SRAM_CNT ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_FailingAddress( RAMCFG_SRAM_UNUSED, &address ) );
@@ -3500,9 +3501,9 @@ void Ut_RamCfg_Get_WriteProtection_ReturnsStateOfRange( void )
 /**
  * \brief   RamCfg_Get_WriteProtection() refuses invalid requests without side effects.
  *
- * \details Calls the getter before the initialization, with a NULL pointer, with an empty range, with ranges beyond the
- *          pages, for an SRAM beyond the list and for every SRAM without the write protection (the output holds a
- *          sentinel).
+ * \details Calls the getter before the initialization, with a RAMCFG_NULL_PTR pointer, with an empty range, with ranges
+ *          beyond the pages, for an SRAM beyond the list and for every SRAM without the write protection (the output
+ *          holds a sentinel).
  *
  * \par Expected results
  * - RAMCFG_REQUEST_ERROR in every case, the output is not changed, no other module is called (no clock is enabled).
@@ -3516,7 +3517,7 @@ void Ut_RamCfg_Get_WriteProtection_InvalidRequest_ReturnsErrorOutputUnchanged( v
     UtRamCfg_Init_Default();
     utRamCfg_RccCnt = UT_RAMCFG_CALLS_NONE;
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_WriteProtection( RAMCFG_SRAM_2, 0u, 1u, NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_WriteProtection( RAMCFG_SRAM_2, 0u, 1u, RAMCFG_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR,
                        RamCfg_Get_WriteProtection( RAMCFG_SRAM_2, 0u, RAMCFG_PAGE_CNT_UNUSED, &protection ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR,
@@ -3850,7 +3851,7 @@ void Ut_RamCfg_Get_EraseState_ReportsIdleBusyDone( void )
 /**
  * \brief   RamCfg_Get_EraseState() refuses invalid requests without side effects.
  *
- * \details Calls the getter before the initialization, with a NULL pointer and for an SRAM beyond the list.
+ * \details Calls the getter before the initialization, with a RAMCFG_NULL_PTR pointer and for an SRAM beyond the list.
  *
  * \par Expected results
  * - RAMCFG_REQUEST_ERROR in every case, the output is not changed, no other module is called.
@@ -3865,7 +3866,7 @@ void Ut_RamCfg_Get_EraseState_InvalidRequest_ReturnsErrorOutputUnchanged( void )
     UtRamCfg_Init_Default();
     utRamCfg_RccCnt = UT_RAMCFG_CALLS_NONE;
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_EraseState( RAMCFG_SRAM_2, NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_EraseState( RAMCFG_SRAM_2, RAMCFG_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_EraseState( RAMCFG_SRAM_CNT, &eraseState ) );
     TEST_ASSERT_EQUAL( UT_RAMCFG_SENTINEL, eraseState );
     TEST_ASSERT_EQUAL_UINT32( UT_RAMCFG_CALLS_NONE, utRamCfg_RccCnt );
@@ -3928,7 +3929,7 @@ void Ut_RamCfg_WaitStates_NotAvailable_ReturnError( void )
         TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_WaitStates( sramId, &waitStates ) );
     }
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_WaitStates( RAMCFG_SRAM_2, NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_WaitStates( RAMCFG_SRAM_2, RAMCFG_NULL_PTR ) );
     UtRamCfg_Check_BlockUnchanged( block );
     UtRamCfg_Check_NoOtherModuleCalls();
 
@@ -4002,8 +4003,8 @@ void Ut_RamCfg_Set_IrqPriority_NotInitializedOrRefused_ReturnsError( void )
 /**
  * \brief   RamCfg_Get_IrqPriority() refuses invalid requests without side effects.
  *
- * \details Calls the getter before the initialization, with a NULL pointer and with the NVIC stub refusing the
- *          priority.
+ * \details Calls the getter before the initialization, with a RAMCFG_NULL_PTR pointer and with the NVIC stub refusing
+ *          the priority.
  *
  * \par Expected results
  * - RAMCFG_REQUEST_ERROR in every case, the output is not changed, before the initialization NVIC is not called.
@@ -4017,7 +4018,7 @@ void Ut_RamCfg_Get_IrqPriority_InvalidRequest_ReturnsErrorOutputUnchanged( void 
 
     UtRamCfg_Init_Default();
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_IrqPriority( NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Get_IrqPriority( RAMCFG_NULL_PTR ) );
 
     utRamCfg_NvicGetPrioRet = NVIC_REQUEST_ERROR;
 
@@ -4847,13 +4848,13 @@ void Ut_RamCfg_Reg_Set_ReportingOff_ReadBackMismatchOrInvalidSram_ReturnsError( 
  *
  * \details Writes the enable bits of every SRAM for none, the interrupt and the NMI and for combinations which are not
  *          a mode (single error interrupt only, double error interrupt only, NMI redirection alone, double error
- *          interrupt with the NMI redirection), then calls the function with a NULL pointer and with the SRAMs beyond
- *          the list.
+ *          interrupt with the NMI redirection), then calls the function with a RAMCFG_NULL_PTR pointer and with the
+ *          SRAMs beyond the list.
  *
  * \par Expected results
  * - RAMCFG_REPORT_NONE, RAMCFG_REPORT_IRQ and RAMCFG_REPORT_NMI for the three modes (RAMCFG_REQUEST_OK).
- * - RAMCFG_REQUEST_ERROR and the output not changed for the other combinations, for a NULL pointer and for an invalid
- *   SRAM.
+ * - RAMCFG_REQUEST_ERROR and the output not changed for the other combinations, for a RAMCFG_NULL_PTR pointer and for
+ *   an invalid SRAM.
  */
 void Ut_RamCfg_Reg_Get_Reporting_EnableBits_ReturnsModeOrError( void )
 {
@@ -4888,7 +4889,7 @@ void Ut_RamCfg_Reg_Get_Reporting_EnableBits_ReturnsModeOrError( void )
 
     reportMode = (ramCfg_ReportMode_t)UT_RAMCFG_SENTINEL;
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Reg_Get_Reporting( RAMCFG_SRAM_2, NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Reg_Get_Reporting( RAMCFG_SRAM_2, RAMCFG_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Reg_Get_Reporting( RAMCFG_SRAM_CNT, &reportMode ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Reg_Get_Reporting( RAMCFG_SRAM_UNUSED, &reportMode ) );
     TEST_ASSERT_EQUAL( UT_RAMCFG_SENTINEL, reportMode );
@@ -5051,8 +5052,8 @@ void Ut_RamCfg_Reg_Get_WriteProtection_EveryRange_ReturnsStateOfRange( void )
 /**
  * \brief   RamCfg_Reg_Get_WriteProtection() refuses invalid arguments and does not change the output.
  *
- * \details Calls the function with a NULL pointer, an empty range, ranges beyond the pages and the SRAMs beyond the
- *          list (the output holds a sentinel).
+ * \details Calls the function with a RAMCFG_NULL_PTR pointer, an empty range, ranges beyond the pages and the SRAMs
+ *          beyond the list (the output holds a sentinel).
  *
  * \par Expected results
  * - RAMCFG_REQUEST_ERROR in every case, the output is not changed.
@@ -5061,7 +5062,7 @@ void Ut_RamCfg_Reg_Get_WriteProtection_InvalidArguments_ReturnsErrorOutputUnchan
 {
     ramCfg_FunctionState_t protection = (ramCfg_FunctionState_t)UT_RAMCFG_SENTINEL;
 
-    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Reg_Get_WriteProtection( RAMCFG_SRAM_2, 0u, 1u, NULL ) );
+    TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR, RamCfg_Reg_Get_WriteProtection( RAMCFG_SRAM_2, 0u, 1u, RAMCFG_NULL_PTR ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR,
                        RamCfg_Reg_Get_WriteProtection( RAMCFG_SRAM_2, 0u, RAMCFG_PAGE_CNT_UNUSED, &protection ) );
     TEST_ASSERT_EQUAL( RAMCFG_REQUEST_ERROR,
